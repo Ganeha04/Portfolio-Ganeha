@@ -1,0 +1,361 @@
+/* Optional: Clean editorial font pairing (falls back cleanly to system fonts if offline) */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap");
+
+:root {
+  --bg: #fafaf9;
+  --surface: #f4f4f2;
+  --text: #18181b;
+  --text-secondary: #3f3f46;
+  --muted: #71717a;
+  --border: #e4e4e7;
+  --accent: #18181b;
+  --selection-bg: #18181b;
+  --selection-text: #fafaf9;
+
+  --font-sans:
+    "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono:
+    "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #111111;
+    --surface: #1a1a1a;
+    --text: #ececec;
+    --text-secondary: #b4b4b4;
+    --muted: #808080;
+    --border: #262626;
+    --accent: #ffffff;
+    --selection-bg: #ececec;
+    --selection-text: #111111;
+  }
+}
+
+/* Base Reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  padding: 56px 24px 96px;
+}
+
+::selection {
+  background: var(--selection-bg);
+  color: var(--selection-text);
+}
+
+/* Single-Column Layout */
+.container {
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+/* Links */
+a {
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: var(--border);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  transition:
+    color 0.15s ease,
+    text-decoration-color 0.15s ease,
+    opacity 0.15s ease;
+}
+
+a:hover {
+  color: var(--accent);
+  text-decoration-color: var(--accent);
+}
+
+/* Top Navigation */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 64px;
+}
+
+.site-name {
+  font-weight: 500;
+  font-size: 0.95rem;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+
+.site-name:hover {
+  opacity: 0.7;
+}
+
+nav {
+  display: flex;
+  gap: 20px;
+}
+
+nav a {
+  font-size: 0.9rem;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+nav a:hover {
+  color: var(--text);
+}
+
+/* Hero / Bio */
+.hero h1 {
+  font-size: 1.45rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.3;
+  margin-bottom: 4px;
+}
+
+.meta-line {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-bottom: 24px;
+}
+
+.hero p {
+  color: var(--text-secondary);
+  margin-bottom: 16px;
+}
+
+.social-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 18px;
+  margin-top: 24px;
+  font-size: 0.9rem;
+}
+
+.social-links a {
+  color: var(--muted);
+  text-decoration-color: transparent;
+}
+
+.social-links a:hover {
+  color: var(--text);
+  text-decoration-color: var(--border);
+}
+
+/* Sections */
+section {
+  margin-top: 56px;
+}
+
+h2 {
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  margin-bottom: 20px;
+}
+
+/* Work Experience */
+.entry {
+  margin-bottom: 32px;
+}
+
+.entry:last-child {
+  margin-bottom: 0;
+}
+
+.entry-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 2px;
+}
+
+.entry-title {
+  font-weight: 500;
+  color: var(--text);
+}
+
+.entry-date {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.entry-role {
+  font-size: 0.88rem;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+
+.entry p {
+  color: var(--text-secondary);
+}
+
+/* Open Source & Lab Notes Lists */
+.oss-summary {
+  color: var(--text-secondary);
+  margin-bottom: 16px;
+}
+
+.list-rows {
+  list-style: none;
+  border-top: 1px solid var(--border);
+}
+
+.list-rows li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--border);
+  transition: opacity 0.15s ease;
+}
+
+/* Subtle focus effect: gently dims non-hovered rows */
+.list-rows:hover li {
+  opacity: 0.45;
+}
+
+.list-rows:hover li:hover {
+  opacity: 1;
+}
+
+.repo-name {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  text-decoration: none;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.post-title {
+  font-size: 0.93rem;
+  text-decoration: none;
+}
+
+.stat {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.hidden-item {
+  display: none !important;
+}
+
+.toggle-btn,
+.all-posts {
+  display: inline-block;
+  margin-top: 14px;
+  background: none;
+  border: none;
+  padding: 0;
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  color: var(--muted);
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: var(--border);
+  text-underline-offset: 4px;
+  transition:
+    color 0.15s ease,
+    text-decoration-color 0.15s ease;
+}
+
+.toggle-btn:hover,
+.all-posts:hover {
+  color: var(--text);
+  text-decoration-color: var(--text);
+}
+
+/* Projects */
+.project {
+  margin-bottom: 26px;
+}
+
+.project:last-child {
+  margin-bottom: 0;
+}
+
+.project-title {
+  font-weight: 500;
+  display: inline-block;
+  margin-bottom: 4px;
+}
+
+.project p {
+  color: var(--text-secondary);
+}
+
+/* Contact */
+#contact p {
+  color: var(--text-secondary);
+}
+
+/* Footer */
+footer {
+  margin-top: 72px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+footer a {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+footer a:hover {
+  color: var(--text);
+}
+
+/* Mobile Adjustments */
+@media (max-width: 540px) {
+  body {
+    padding: 36px 18px 72px;
+  }
+
+  header {
+    margin-bottom: 44px;
+  }
+
+  .entry-header {
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .list-rows li {
+    flex-direction: column;
+    gap: 2px;
+  }
+}
